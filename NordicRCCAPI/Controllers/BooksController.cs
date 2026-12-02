@@ -1,63 +1,35 @@
 ﻿using NordicRCCAPI.Models;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+
 
 namespace NordicRCCAPI.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    //[ApiController]
-    //[Route("[controller]")]
     public class BooksController : ControllerBase
     {
-        static private List<Book> books = new List<Book>
+ 
+        private readonly NordicRCC_Context _context;
+
+
+        public BooksController(NordicRCC_Context context)
         {
-            new Book
-            {
-                Id = 1,
-                Title = "The Great Gatsby",
-                Author = "F. Scott Fitzgerald",
-                YearPublished = 1925
-            },
-            new Book
-            {
-                Id = 2,
-                Title = "To Kill a Mockingbird",
-                Author = "Harper Lee",
-                YearPublished = 1960
-            },
-            new Book
-            {
-                Id = 3,
-                Title = "1984",
-                Author = "George Orwell",
-                YearPublished = 1949
-            },
-            new Book
-            {
-                Id = 4,
-                Title = "Den gode tolk",
-                Author = "John le Carré",
-                YearPublished = 1955
-            },
-            new Book
-            {
-                Id = 5,
-                Title = "Nevada gas",
-                Author = "Raymond Chandler",
-                YearPublished = 1941
-            }
-        };
-        [HttpGet]
-        public ActionResult<List<Book>> GetBooks()
-        {
-            return Ok(books);
+            _context = context;
+
+            _context.Database.EnsureCreated();
         }
 
-        [HttpGet("{id}")]
+
+        [HttpGet]
+        public IEnumerable<Book> GetBooks()
+        {
+            return _context.Books.ToArray();
+        }
+
+        [HttpGet, Route("{id}")]
         public ActionResult<Book> GetBookById(int id)
         {
-            var book = books.FirstOrDefault(x => x.Id == id);
+            var book = _context.Books.FirstOrDefault(x => x.Id == id);
             if (book == null)
                 return NotFound();
             return Ok(book);
@@ -65,18 +37,20 @@ namespace NordicRCCAPI.Controllers
 
         [HttpPost]
         public ActionResult<Book> AddBook(Book newBook)
-        {
+         {
             if (newBook == null)
                 return BadRequest();
 
-            books.Add(newBook);
+            _context.Books.Add(newBook);
+            _context.SaveChanges();
+            var antal = _context.Books.Count();
             return CreatedAtAction(nameof(GetBookById), new { id = newBook.Id }, newBook);
-
         }
+
         [HttpPut("{id}")]
         public IActionResult UpdateBook(int id, Book updatedBook)
         {
-            var book = books.FirstOrDefault(x => x.Id == id);
+            var book = _context.Books.FirstOrDefault(x => x.Id == id);
             if (book == null)
                 return NotFound();
 
@@ -84,21 +58,22 @@ namespace NordicRCCAPI.Controllers
             book.Title = updatedBook.Title;
             book.Author = updatedBook.Author;
             book.YearPublished = updatedBook.YearPublished;
+            _context.Books.Update(book);
+            _context.SaveChanges();
+
 
             return NoContent();
         }
         [HttpDelete("{id}")]
-        public IActionResult DeleteBook(int id) 
+        public IActionResult DeleteBook(int id)
         {
-            var book = books.FirstOrDefault(x => x.Id == id);
+            var book = _context.Books.FirstOrDefault(x => x.Id == id);
             if (book == null)
                 return NotFound();
 
-            books.Remove(book);
+            _context.Books.Remove(book);
             return NoContent();
         }
-
-
 
 
     }

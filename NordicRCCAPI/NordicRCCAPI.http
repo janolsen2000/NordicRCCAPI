@@ -15,17 +15,17 @@ Accept: application/json
 POST {{rootURL}}/api/books
 Content-Type: application/json
 {
-"id": 6,
+"id": 4,
 "title": "Den sorte snog",
 "author": "Blackadder",
 "yearPublished": 1972
 }
 
 ###
-PUT {{rootURL}}/api/books/5
+PUT {{rootURL}}/api/books/4
 Content-Type: application/json
 {
-"id": 5,
+"id": 4,
 "title": "Den tynde mand",
 "author": "Dashiel Hammet",
 "yearPublished": 1931
@@ -33,3 +33,8 @@ Content-Type: application/json
 
 ###
 DELETE {{rootURL}}/api/books/1
+
+### 
+GET {{rootURL}}/api/timeseries/
+Accept: application/json
+
