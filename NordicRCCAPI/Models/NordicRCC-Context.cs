@@ -13,6 +13,6 @@ namespace NordicRCCAPI.Models
             modelBuilder.Seed();
         }
 
-        public DbSet<Book> Books { get; set; }
+        public DbSet<TimeSerie> TimeSeries { get; set; }
     }
 }

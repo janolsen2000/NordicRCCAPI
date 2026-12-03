@@ -4,38 +4,38 @@ GET {{rootURL}}/weatherforecast/
 Accept: application/json
 
 ###
-GET {{rootURL}}/api/books/
-Accept: application/json
-
-###
-GET {{rootURL}}/api/books/2
-Accept: application/json
-
-###
-POST {{rootURL}}/api/books
-Content-Type: application/json
-{
-"id": 4,
-"title": "Den sorte snog",
-"author": "Blackadder",
-"yearPublished": 1972
-}
-
-###
-PUT {{rootURL}}/api/books/4
-Content-Type: application/json
-{
-"id": 4,
-"title": "Den tynde mand",
-"author": "Dashiel Hammet",
-"yearPublished": 1931
-}
-
-###
-DELETE {{rootURL}}/api/books/1
-
-### 
 GET {{rootURL}}/api/timeseries/
 Accept: application/json
 
 ###
+POST {{rootURL}}/api/timeseries
+Content-Type: application/json
+{
+    "id": 7,
+    "timestamp": "2026-11-19T00:00:00+01:00",
+    "biddingZone": "Zone 2",
+    "production": 10005,
+    "consumption":20007
+}
+
+###
+PUT {{rootURL}}/api/timeseries/6
+Content-Type: application/json
+{
+    "id": 6,
+    "timestamp": "2026-11-19T00:00:00+01:00",
+    "biddingZone": "Zone 3",
+    "production": 1000,
+    "consumption":2000
+}
+###
+DELETE {{rootURL}}/api/timeseries/1
+
+###
+GET {{rootURL}}/api/timeSeries?biddingZone=Zone%202
+
+###
+GET {{rootURL}}/api/timeseries?from=2026-11-01T00:00:00Z&to=2026-12-01T00:00:00Z
+
+###
+GET {{rootURL}}/api/timeseries?biddingZone=Zone%202&from=2026-11-01T00:00:00Z&to=2026-12-01T00:00:00Z
