@@ -72,6 +72,8 @@ namespace NordicRCCAPI.Controllers
                 return NotFound();
 
             _context.Books.Remove(book);
+            _context.SaveChanges();
+
             return NoContent();
         }
 
